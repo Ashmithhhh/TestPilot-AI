@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables
+.env
+
+# TestPilot AI runtime artifacts
+logs/*.log
+screenshots/*.png
+reports/*.html
+reports/*.json
+reports/*.csv
+data/*.db
+data/*.json
+.pytest_cache/
+se-metadata.json
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
