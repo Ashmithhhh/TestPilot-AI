@@ -1,222 +1,435 @@
-# TestPilot AI — Intelligent UI Testing & Bug Detection Platform
+# 🚀 TestPilot AI
+### Intelligent UI Testing & Bug Detection Platform
 
-TestPilot AI is a modular QA automation, defect classification, regression analytics, and AI-assisted failure triage platform built in Python with Selenium WebDriver, Pytest, SQLite, Plotly, and Streamlit.
+**TestPilot AI** is a Python-based QA automation and intelligence platform that automates browser testing, detects UI defects, classifies failures, performs regression analysis, and generates actionable testing reports.
 
----
+Built using Selenium WebDriver, Pytest, Python, SQLite, Streamlit, and Plotly.
 
-## Problem Statement
-
-Manual regression testing slows release cycles, while raw test runner outputs rarely separate confirmed application defects from flaky timing issues, environment errors, or selector drift. QA teams need an internal engineering platform that:
-
-1. Executes maintainable Page Object Model (POM) browser suites across target environments.
-2. Automatically captures visual screenshot evidence and execution logs on failure.
-3. Classifies failures into structured bug reports with severity, priority, and triage status.
-4. Tracks historical runs to detect regressions (`newly failing` vs. `fixed` tests).
-5. Provides actionable, advisory root-cause diagnostics without requiring paid LLM keys.
-
----
-
-## Key Features
-
-- **Selenium Automation Engine**: Chrome WebDriver lifecycle managed via Selenium Manager with headless/headed support, configurable timeouts, explicit waits, and stale-element/intercept recovery.
-- **Safety & Target Allowlist**: URL validation restricts execution to explicitly authorized hostnames (`TESTPILOT_ALLOWED_DOMAINS`).
-- **34 Automated Tests (SauceDemo)**: Positive, negative, and boundary test cases across Login, Inventory, Cart, Checkout, and UI Validation.
-- **Bug Detection & Classification Engine**: Distinguishes `Functional Bug`, `UI Bug`, `Navigation Bug`, `Validation Bug`, `Timeout Error`, and `Automation/Infrastructure Error` with Severity (`Critical`–`Low`), Priority (`P0`–`P3`), and triage status (`Confirmed App Defect` vs. `Needs Triage` vs. `Automation/Environment Error`).
-- **Screenshot & Evidence Engine**: Automatically captures timestamped PNG failure screenshots (even on fixture setup failures) linked to test IDs and Bug IDs.
-- **Regression & Historical Storage**: SQLite persistence (`data/testpilot_history.db`) tracks every run, test result, defect, and run-to-run regression diff.
-- **AI-Assisted Failure Analysis**: Deterministic rule-based failure clustering and debugging checklists with optional OpenAI-compatible/Ollama LLM enrichment. Every AI output is explicitly labeled advisory.
-- **Dark Navy Streamlit Dashboard**: Six interactive modules — Overview, Execution Analytics, Bug Intelligence, Regression Analysis, Test Management, and Reports (HTML, JSON, CSV).
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" />
+  <img src="https://img.shields.io/badge/Selenium-Automation-green?logo=selenium" />
+  <img src="https://img.shields.io/badge/Pytest-Testing-orange?logo=pytest" />
+  <img src="https://img.shields.io/badge/Streamlit-Dashboard-red?logo=streamlit" />
+  <img src="https://img.shields.io/badge/SQLite-Database-blue?logo=sqlite" />
+  <img src="https://img.shields.io/badge/Status-Development-yellow" />
+</p>
 
 ---
 
-## System Architecture
+## 📌 Overview
+
+Manual regression testing can slow down software releases, while conventional test runners often provide limited insight into why a test failed.
+
+TestPilot AI addresses this problem by combining browser automation, structured defect classification, historical test tracking, and intelligent failure analysis into one centralized platform.
+
+The system doesn't simply report whether a test passed or failed. It also captures evidence, categorizes failures, tracks regression patterns, and provides potential debugging explanations.
+
+### 🎯 Problem Statement
+
+QA teams need a reliable way to:
+
+- Automate repetitive UI and functional testing.
+- Identify and document application defects.
+- Distinguish genuine application failures from automation and environment issues.
+- Maintain historical test execution records.
+- Detect regressions between successive test runs.
+- Generate actionable reports for developers and QA engineers.
+
+**Solution:** TestPilot AI provides an integrated testing framework with an interactive analytics dashboard.
+
+---
+
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| Browser Automation | Automated browser interactions using Selenium WebDriver |
+| Page Object Model | Maintainable and reusable test architecture |
+| Automated Test Suite | 34 test cases covering major e-commerce workflows |
+| Bug Detection | Automated defect identification and classification |
+| Failure Evidence | Automatic screenshots and execution logs |
+| Regression Analysis | Historical comparison of test executions |
+| AI-Assisted Analysis | Failure clustering and potential root-cause suggestions |
+| Analytics Dashboard | Interactive test performance visualization |
+| Report Generation | HTML, JSON and CSV reports |
+| Target Authorization | Configurable hostname allowlist for testing |
+
+### 1. Selenium Automation Engine
+
+- Chrome browser automation using Selenium Manager.
+- Explicit waits and configurable timeouts.
+- Reusable browser interaction methods.
+- Headed and headless execution modes.
+- Exception handling and browser lifecycle management.
+
+### 2. Automated Functional Testing
+
+The initial implementation uses [SauceDemo](https://www.saucedemo.com/) as the application under test.
+
+**Testing modules:**
+
+| Module | Test Coverage |
+|---|---|
+| Login | Authentication, invalid credentials and validation |
+| Inventory | Product visibility, sorting and cart interactions |
+| Cart | Item counts, product details and navigation |
+| Checkout | Form validation and order completion |
+| UI Validation | Element visibility, page titles and image health |
+
+### 3. Bug Detection & Classification
+
+TestPilot AI processes failed test executions and categorizes potential issues.
+
+**Failure categories:**
+- Functional Bugs
+- UI Bugs
+- Navigation Bugs
+- Validation Bugs
+- Timeout Errors
+- Automation / Infrastructure Errors
+
+**Severity classification:**
+
+`Critical` · `High` · `Medium` · `Low`
+
+**Priority classification:**
+
+`P0` · `P1` · `P2` · `P3`
+
+Each defect record can contain:
+
+- Unique Bug ID
+- Test Case ID
+- Bug Description
+- Category and Severity
+- Priority
+- Browser Information
+- Timestamp
+- Screenshot Evidence
+- Triage Status
+
+The classification engine distinguishes confirmed application defects from failures that still require investigation.
+
+### 4. Screenshot & Evidence Engine
+
+Whenever a test fails, the framework can:
+
+- Capture browser screenshots.
+- Generate unique evidence filenames.
+- Associate screenshots with test cases and bug records.
+- Store execution logs.
+- Make evidence accessible through the dashboard.
+
+### 5. Regression Testing
+
+TestPilot AI maintains historical execution records using SQLite.
+
+It identifies:
+
+- Newly failing test cases.
+- Previously failing tests that now pass.
+- Changes in pass percentage.
+- Module-wise execution performance.
+- Historical testing trends.
+
+### 6. AI-Assisted Failure Analysis
+
+The platform includes an offline rule-based analysis engine with optional LLM integration.
+
+Capabilities include:
+
+- Failure pattern clustering.
+- Exception message analysis.
+- Potential root-cause identification.
+- Suggested debugging steps.
+- Similar failure grouping.
+
+Optional integrations support OpenAI-compatible APIs and local Ollama models.
+
+**Note:** AI-generated explanations are advisory and do not independently confirm application defects.
+
+---
+
+## 🏗️ System Architecture
 
 ```mermaid
-flowchart TB
-    UI["Streamlit QA Dashboard (app/dashboard.py)"] --> EM["ExecutionManager (automation/execution_manager.py)"]
-    CLI["CLI Runner (run_suite.py)"] --> EM
-    EM --> TD["Test Discovery (automation/test_discovery.py)"]
-    EM --> PR["PytestRunner (automation/test_runner.py)"]
-    PR --> DF["DriverFactory (automation/driver_factory.py)"]
-    PR --> POM["Page Objects (pages/*.py) & Pytest Suites (tests/*.py)"]
-    POM --> SS["Screenshot & Logger (utils/screenshot.py, utils/logger.py)"]
-    EM --> BD["BugDetector & Classifier (bug_engine/*.py)"]
-    BD --> AI["AIAnalyzer & Optional LLM (ai_analysis/*.py)"]
-    EM --> RG["ReportGenerator (HTML / JSON / CSV)"]
-    EM --> DB["HistoryStorage (SQLite: data/testpilot_history.db)"]
-    DB --> AN["Metrics & Regression Trends (analytics/metrics.py, trends.py)"]
-    AN --> UI
+flowchart TD
+    A["Streamlit QA Dashboard"] --> B["Execution Manager"]
+    C["CLI Test Runner"] --> B
+
+    B --> D["Test Discovery"]
+    B --> E["Pytest Runner"]
+
+    E --> F["Selenium Driver Factory"]
+    E --> G["Page Object Model"]
+    G --> H["Automated Test Suites"]
+
+    H --> I["Screenshot & Logging Engine"]
+    B --> J["Bug Detection & Classification"]
+
+    J --> K["AI-Assisted Failure Analysis"]
+    B --> L["Report Generator"]
+    B --> M["SQLite Historical Storage"]
+
+    M --> N["Analytics & Regression Engine"]
+    N --> A
 ```
 
-### Project Layout
+### 🔧 Project Structure
 
 ```text
 TestPilot-AI/
+│
 ├── app/
-│   ├── dashboard.py              # Main Streamlit dashboard entry point
-│   ├── components/               # Modular views (Overview, Analytics, Bug Intel, Regression, Test Mgmt, Reports)
-│   └── styles/theme.css          # Dark navy & blue/purple accent theme
+│   ├── dashboard.py
+│   ├── components/
+│   └── styles/
+│       └── theme.css
+│
 ├── automation/
-│   ├── driver_factory.py         # ChromeOptions & Selenium Manager WebDriver factory
-│   ├── test_discovery.py         # Dynamic pytest test & module discovery
-│   ├── test_runner.py            # Subprocess pytest runner with HTML & JSON telemetry
-│   └── execution_manager.py      # End-to-end orchestration pipeline
+│   ├── driver_factory.py
+│   ├── test_discovery.py
+│   ├── test_runner.py
+│   └── execution_manager.py
+│
 ├── pages/
-│   ├── base_page.py              # Explicit waits, resilient clicks, form helpers
-│   ├── login_page.py             # SauceDemo login page object
-│   ├── inventory_page.py         # Product catalog, sorting, image readiness & cart controls
-│   ├── cart_page.py              # Shopping cart line items & navigation
-│   └── checkout_page.py          # 3-step checkout workflow & totals parsing
+│   ├── base_page.py
+│   ├── login_page.py
+│   ├── inventory_page.py
+│   ├── cart_page.py
+│   └── checkout_page.py
+│
 ├── tests/
-│   ├── test_smoke_engine.py      # Engine launch & URL allowlist verification
-│   ├── test_login.py             # Authentication positive, negative & boundary tests
-│   ├── test_inventory.py         # Catalog visibility, sorting, add/remove & detail tests
-│   ├── test_cart.py              # Cart counts, item fidelity, empty state & navigation
-│   ├── test_checkout.py          # Checkout validation, calculations & order completion
-│   └── test_ui_validation.py     # Element visibility, titles, nav links & image health
+│   ├── test_smoke_engine.py
+│   ├── test_login.py
+│   ├── test_inventory.py
+│   ├── test_cart.py
+│   ├── test_checkout.py
+│   └── test_ui_validation.py
+│
 ├── bug_engine/
-│   ├── models.py                 # BugRecord & FailureContext models
-│   ├── classifier.py             # Rule-based defect vs. infra/flaky triage classifier
-│   ├── severity.py               # Severity & Priority assignment
-│   ├── detector.py               # Bug ID generation & defect record builder
-│   └── bug_reporter.py           # JSON and CSV bug report exporter
+│   ├── models.py
+│   ├── classifier.py
+│   ├── severity.py
+│   ├── detector.py
+│   └── bug_reporter.py
+│
 ├── ai_analysis/
-│   ├── analyzer.py               # Failure clustering, root-cause hypotheses & debug steps
-│   └── llm_provider.py           # Optional OpenAI-compatible / Ollama enrichment
+│   ├── analyzer.py
+│   └── llm_provider.py
+│
 ├── analytics/
-│   ├── storage.py                # SQLite persistence layer
-│   ├── metrics.py                # KPI & module-wise aggregations
-│   ├── trends.py                 # Run-to-run regression diff & pass-rate trends
-│   └── report_generator.py       # Consolidated JSON & CSV execution exports
+│   ├── storage.py
+│   ├── metrics.py
+│   ├── trends.py
+│   └── report_generator.py
+│
 ├── framework_tests/
-│   └── test_engine_units.py      # Unit tests for classifier, storage, regression & AI modules
+│   └── test_engine_units.py
+│
 ├── utils/
-│   ├── config.py                 # Environment-driven configuration dataclasses
-│   ├── logger.py                 # Rotating file & console logging
-│   ├── screenshot.py             # Unique failure screenshot capture
-│   └── url_validator.py          # Authorized target domain enforcement
-├── conftest.py                   # Pytest fixtures, CLI flags, screenshot & telemetry hooks
-├── pytest.ini                    # Pytest markers and discovery defaults
-├── run_suite.py                  # Terminal / CI execution entry point
-├── requirements.txt              # Python dependencies
-└── .env.example                  # Sample environment configuration
+│   ├── config.py
+│   ├── logger.py
+│   ├── screenshot.py
+│   └── url_validator.py
+│
+├── reports/
+├── screenshots/
+├── logs/
+├── data/
+│
+├── conftest.py
+├── pytest.ini
+├── run_suite.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## Technology Stack
+## 🛠️ Technology Stack
 
-- **Automation & Testing**: Python 3, Selenium WebDriver, Selenium Manager, Pytest, Page Object Model (POM)
-- **Analytics & Persistence**: Pandas, SQLite3
-- **Reporting**: `pytest-html` (self-contained HTML), JSON, CSV
-- **Dashboard & Visualization**: Streamlit, Plotly, Custom CSS
-- **Cross-Platform**: Windows PowerShell & Linux/Bash compatible (`pathlib.Path` + `sys.executable`)
+| Technology | Application |
+|---|---|
+| Python | Core development |
+| Selenium WebDriver | Browser automation |
+| Pytest | Test execution and management |
+| Page Object Model | Automation architecture |
+| Pandas | Test result analysis |
+| SQLite | Historical data storage |
+| Streamlit | Interactive dashboard |
+| Plotly | Data visualization |
+| Pytest-HTML | HTML reporting |
+| Git & GitHub | Version control |
 
 ---
 
-## Installation
+## ⚙️ Installation & Setup
 
-### Windows (PowerShell)
+### Prerequisites
 
-```powershell
-git clone <your-repo-url> TestPilot-AI
-cd TestPilot-AI
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-copy .env.example .env
-```
+- Python 3.10 or newer
+- Google Chrome
+- Git
+- Internet connection for initial dependency installation
 
-### Linux / macOS (Bash)
+### 1. Clone the Repository
 
 ```bash
-git clone <your-repo-url> TestPilot-AI
+git clone https://github.com/Ashmithhhh/TestPilot-AI.git
+
 cd TestPilot-AI
+```
+
+### 2. Create a Virtual Environment
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS**
+
+```bash
 python3 -m venv .venv
+
 source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Copy the example configuration:
+
+**Windows:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS:**
+
+```bash
 cp .env.example .env
 ```
 
+Configure the authorized testing domains and other settings as required by your installation.
+
 ---
 
-## Execution Instructions
+## ▶️ Running TestPilot AI
 
-### 1. Launch Interactive QA Dashboard
+### 1. Launch the Dashboard
 
 ```bash
 streamlit run app/dashboard.py
 ```
 
-### 2. Run Full Regression Suite via CLI (Generates HTML, JSON, CSV & SQLite History)
+The interactive dashboard provides access to test execution, analytics, bug intelligence, regression analysis and reports.
+
+### 2. Execute the Complete Test Suite
 
 ```bash
 python run_suite.py
 ```
 
-Run specific modules or test against SauceDemo's `problem_user` to inspect automated UI & functional defect detection:
+This invokes the execution pipeline and stores results in the configured reporting and historical storage locations.
+
+### 3. Execute Specific Testing Modules
 
 ```bash
-python run_suite.py --modules tests/test_ui_validation.py tests/test_inventory.py --test-user problem_user
+python run_suite.py --modules tests/test_ui_validation.py tests/test_inventory.py
 ```
 
-### 3. Run Pytest Directly
+### 4. Run Tests Using Pytest Directly
 
 ```bash
 pytest -v
-pytest tests/test_login.py --headless=false
+```
+
+Run a specific test module:
+
+```bash
+pytest tests/test_login.py -v
+```
+
+Run smoke tests:
+
+```bash
 pytest -m smoke
+```
+
+Run framework unit tests:
+
+```bash
 pytest framework_tests/ -v
 ```
 
 ---
 
-## Sample Test Report Summary
+## 📊 Dashboard & Analytics
 
-Example execution output from `run_suite.py` (`reports/execution_<run_id>.json`):
+The Streamlit dashboard contains six primary sections.
 
-```json
-{
-  "run_id": "RUN_20261208_112651_4C54",
-  "target_url": "https://www.saucedemo.com/",
-  "test_user": "problem_user",
-  "total_tests": 13,
-  "passed": 8,
-  "failed": 5,
-  "pass_rate": 61.54,
-  "duration_sec": 61.08,
-  "total_bugs": 5,
-  "confirmed_bugs": 5
-}
-```
+| Dashboard Module | Functionality |
+|---|---|
+| Overview | Test execution KPIs and overall performance |
+| Execution Analytics | Pass/fail distribution and execution trends |
+| Bug Intelligence | Defect classification and severity analysis |
+| Regression Analysis | Historical test comparisons |
+| Test Management | Test discovery and execution controls |
+| Reports | HTML, JSON and CSV exports |
+
+### Dashboard Screenshots
+
+Add screenshots of the actual application here after capturing them.
+
+Suggested screenshots:
+
+1. Dashboard Overview
+2. Execution Analytics
+3. Bug Intelligence
+4. Regression Analysis
+5. Test Management
+6. Generated Test Report
 
 ---
 
-## Example Bug Report
+## 🐛 Example Bug Report
 
-Generated automatically in `reports/bugs_<run_id>.json` when `test_ui_all_product_images_loaded_and_unique` detected SauceDemo `problem_user` duplicate product images:
+A generated bug record can contain information similar to the following:
 
 ```json
 {
   "bug_id": "BUG-001-184D42",
-  "test_case_id": "tests/test_ui_validation.py::TestUIValidation::test_ui_all_product_images_loaded_and_unique",
-  "title": "[UI Bug] Ui All Product Images Loaded And Unique",
   "category": "UI Bug",
   "severity": "Medium",
   "priority": "P2",
   "triage_status": "Confirmed App Defect",
-  "is_confirmed_app_defect": true,
-  "browser_info": "chrome 158.0.8127.108 (windows, headless=True)",
-  "screenshot_path": "screenshots/tests_test_ui_validation_py_TestUIValidation_test_ui_all_pro_evidence_20261208_112715_358537.png",
-  "execution_status": "FAILED"
+  "execution_status": "FAILED",
+  "screenshot_path": "screenshots/example.png"
 }
 ```
 
+This is an illustrative record structure; actual values are generated from test execution.
+
 ---
 
-## Optional AI / LLM Configuration
+## 🧠 Optional AI Integration
 
-Core AI failure clustering and debugging guidance works **100% offline** via rule-based heuristics. To optionally enrich root-cause hypotheses with an OpenAI-compatible or local Ollama model, configure `.env`:
+Core failure classification and debugging guidance work using offline rule-based logic.
+
+For optional local LLM integration, configure the following environment variables:
 
 ```env
 TESTPILOT_LLM_PROVIDER=ollama
@@ -224,13 +437,67 @@ TESTPILOT_LLM_MODEL=llama3.1
 TESTPILOT_LLM_BASE_URL=http://localhost:11434/v1
 ```
 
+A compatible local Ollama model must be installed and running.
+
+LLM integration is optional. The core testing and reporting functionality does not require a paid AI API.
+
 ---
 
-## Future Improvements
+## 🔐 Security & Testing Scope
 
-- Cross-browser execution matrix (Firefox and Edge via Selenium Manager).
-- Parallel test execution (`pytest-xdist`) with worker-safe SQLite queuing.
-- GitHub Actions CI workflow executing smoke & regression suites on pull requests.
-- Visual pixel-diff baseline comparison for layout regression detection.
-#   T e s t P i l o t - A I  
- 
+TestPilot AI includes configurable target-domain restrictions through:
+
+```env
+TESTPILOT_ALLOWED_DOMAINS=www.saucedemo.com
+```
+
+Testing should only be performed against applications that the user owns or is explicitly authorized to test.
+
+---
+
+## 🚧 Future Improvements
+
+- Cross-browser testing with Firefox and Edge.
+- Parallel test execution using pytest-xdist.
+- GitHub Actions CI/CD integration.
+- Visual regression testing using screenshot comparison.
+- Advanced failure clustering.
+- Expanded test coverage and configurable test environments.
+- Historical analytics improvements.
+
+---
+
+## 🎓 Learning Outcomes
+
+This project demonstrates practical application of:
+
+- Python programming and OOP.
+- Selenium browser automation.
+- Software testing fundamentals.
+- Functional and regression testing.
+- Page Object Model architecture.
+- Bug tracking and defect classification.
+- Linux commands and automation workflows.
+- Data analysis and visualization.
+- Database integration.
+- Test reporting and debugging.
+
+---
+
+## 👨‍💻 Author
+
+**Ashmith J**
+
+B.Tech – Electronics and Communication Engineering
+
+GitHub: [@Ashmithhhh](https://github.com/Ashmithhhh)
+
+---
+
+<p align="center">
+  <b>TestPilot AI — Automate. Detect. Analyze. Improve.</b>
+</p>
+
+<p align="center">
+  Built with Python, Selenium and a passion for software quality.
+</p>
