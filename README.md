@@ -232,3 +232,5 @@ TESTPILOT_LLM_BASE_URL=http://localhost:11434/v1
 - Parallel test execution (`pytest-xdist`) with worker-safe SQLite queuing.
 - GitHub Actions CI workflow executing smoke & regression suites on pull requests.
 - Visual pixel-diff baseline comparison for layout regression detection.
+#   T e s t P i l o t - A I  
+ 
